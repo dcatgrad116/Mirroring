@@ -23,6 +23,19 @@
     <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@200..900&display=swap" rel="stylesheet">
     <link rel="icon" type="image/png" href="../assets/favicon.png?v=2">
     <title>爛文組</title>
+       <style>
+        /* 1. 確保 Visual Outcomes 區塊底部留有足夠推開 Footer 的內距 */
+        #visual-section {
+            padding-bottom: 50px !important;
+            /* 數值可依喜好調整，如 100px ~ 150px */
+        }
+
+        /* 2. 避免負邊距拉扯，讓按鈕維持往下推開的間距 */
+        .back-btn-container {
+            margin-bottom: 50px !important;
+
+        }
+    </style>
 </head>
 
 <body>
@@ -99,7 +112,7 @@
 
         <!-- ================= 0. 頂部滿版大 Banner ================= -->
         <section class="fullscreen-section hero-banner-section">
-            <img class="hero-bg-img" src="../assets/working.png" alt="cover">
+            <img class="hero-bg-img" src="../assets/g6/Group6-1.png" alt="cover">
             <h1 class="project-hero-title">爛文組</h1>
             <a href="#team-section" class="banner-scroll-hint" aria-label="往下滑動">
                 <svg width="40" height="24" viewBox="0 0 40 24" fill="none">
@@ -231,7 +244,7 @@
                     <div class="glass-slider-frame">
                         <div class="slider-track-wrapper">
                             <div class="slider-track" id="visual-track">
-                                <div class="slide-item"><img src="../assets/working.png" alt="成果 01"></div>
+                                <div class="slide-item"><img src="../assets/g6/Group6_4-1.jpg" alt="成果 01"></div>
                                 <div class="slide-item"><img src="../assets/working.png" alt="成果 02"></div>
                                 <div class="slide-item"><img src="../assets/working.png" alt="成果 03"></div>
                             </div>
@@ -242,59 +255,16 @@
                 </div>
 
                 <p class="visual-bottom-desc">
-                    To be continued...
+                   《MoreMal｜未定稿》<br>
+平凡中也有無限選擇，每個人都有比平凡更多的可能。擺脫世俗框架，對成功再定義，不輕易定論人生。從產業結構與升學制度出發，探尋個人選擇背後的社會脈絡，看見每個人對焦慮的不同感受與定義，理解焦慮如何成為日常。
+
                 </p>
             </div>
 
 
         </section>
 
-        <!-- ================= 4. How It Works ================= -->
-        <section class="fullscreen-section content-screen" id="how-section">
-            <div class="deco-orbit-sphere visual-sphere">
-                <img src="../assets/spinning-ball.png" alt="裝飾球">
-            </div>
-            <div class="section-inner-content">
-                <div class="section-heading-gold right-aligned">
-                    <h2>How It Works</h2>
-                    <div class="diamond-divider">
-                        <img src="../assets/starline.png" alt="線條">
-                        <img src="../assets/starline.png" alt="線條">
-                    </div>
-                </div>
-
-                <div class="how-grid">
-                    <!-- 第 1 組：左星星線 ＋ 左文字 ＋ 右圖片 -->
-                    <div class="how-row">
-                        <div class="how-text-wrapper">
-                            <div class="vertical-star-divider">
-                                <img src="../assets/starline-white.png" alt="垂直線條">
-                            </div>
-                            <div class="how-text-block">
-                                <p>To be continued...</p>
-                            </div>
-                        </div>
-                        <div class="how-img-frame">
-                            <img src="../assets/working.png" alt="說明圖片1">
-                        </div>
-                    </div>
-
-                    <!-- 第 2 組：左圖片 ＋ 右星星線 ＋ 右文字 -->
-                    <div class="how-row">
-                        <div class="how-img-frame">
-                            <img src="../assets/working.png" alt="說明圖片2">
-                        </div>
-                        <div class="how-text-wrapper">
-                            <div class="vertical-star-divider">
-                                <img src="../assets/starline-white.png" alt="垂直線條">
-                            </div>
-                            <div class="how-text-block">
-                                <p>To be continued...</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
+       
                 <!-- 底部回專題按鈕 -->
                 <div class="back-btn-container">
                     <a href="../project-list.html" class="btn-back-topic">回專題頁</a>
@@ -321,61 +291,88 @@
         <!-- JavaScript 輪播邏輯 -->
         <script>
             document.addEventListener('DOMContentLoaded', () => {
-                function createCarousel(trackId, prevBtnId, nextBtnId, autoInterval = 4000) {
+                /**
+                 * 建立純手動輪播控制器
+                 * @param {string} trackId - 輪播軌道 ID
+                 * @param {string} prevBtnId - 上一張按鈕 ID
+                 * @param {string} nextBtnId - 下一張按鈕 ID
+                 */
+                function createCarousel(trackId, prevBtnId, nextBtnId) {
                     const track = document.getElementById(trackId);
                     const prevBtn = document.getElementById(prevBtnId);
                     const nextBtn = document.getElementById(nextBtnId);
 
                     if (!track || !prevBtn || !nextBtn) return;
 
-                    const frameContainer = track.closest('.glass-slider-frame') || track.parentElement;
                     const slides = track.querySelectorAll('.slide-item');
                     const total = slides.length;
+                    if (total === 0) return;
+
                     let index = 0;
-                    let timer = null;
+                    let isTransitioning = false;
+
 
                     function updatePosition() {
                         track.style.transform = `translateX(-${index * 100}%)`;
                     }
 
                     function showNext() {
+                        if (isTransitioning) return;
+                        isTransitioning = true;
                         index = (index + 1) % total;
                         updatePosition();
                     }
 
+
                     function showPrev() {
+                        if (isTransitioning) return;
+                        isTransitioning = true;
                         index = (index - 1 + total) % total;
                         updatePosition();
                     }
 
+                    // 動畫過渡結束後解鎖點擊
+                    track.addEventListener('transitionend', () => {
+                        isTransitioning = false;
+                    });
+
+
                     nextBtn.addEventListener('click', (e) => {
                         e.stopPropagation();
                         showNext();
-                        resetAuto();
                     });
 
                     prevBtn.addEventListener('click', (e) => {
                         e.stopPropagation();
                         showPrev();
-                        resetAuto();
                     });
 
-                    function startAuto() {
-                        timer = setInterval(showNext, autoInterval);
+                    let touchStartX = 0;
+                    let touchEndX = 0;
+
+                    track.addEventListener('touchstart', (e) => {
+                        touchStartX = e.changedTouches[0].screenX;
+                    }, { passive: true });
+
+                    track.addEventListener('touchend', (e) => {
+                        touchEndX = e.changedTouches[0].screenX;
+                        handleSwipe();
+                    }, { passive: true });
+
+                    function handleSwipe() {
+                        const swipeDistance = touchEndX - touchStartX;
+                        const threshold = 40; // 滑動觸發門檻（像素）
+
+                        if (swipeDistance < -threshold) {
+                            showNext(); // 向左滑動 -> 下一張
+                        } else if (swipeDistance > threshold) {
+                            showPrev(); // 向右滑動 -> 上一張
+                        }
                     }
-
-                    function resetAuto() {
-                        clearInterval(timer);
-                        startAuto();
-                    }
-
-                    frameContainer.addEventListener('mouseenter', () => clearInterval(timer));
-                    frameContainer.addEventListener('mouseleave', () => startAuto());
-
-                    startAuto();
                 }
 
-                createCarousel('visual-track', 'visual-prev', 'visual-next', 4000);
+                // 初始化視覺成果輪播
+                createCarousel('visual-track', 'visual-prev', 'visual-next');
             });
         </script>
 </body>

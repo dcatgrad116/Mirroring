@@ -23,6 +23,19 @@
     <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@200..900&display=swap" rel="stylesheet">
     <link rel="icon" type="image/png" href="../assets/favicon.png?v=2">
     <title>FELT BY</title>
+     <style>
+        /* 1. 確保 Visual Outcomes 區塊底部留有足夠推開 Footer 的內距 */
+        #visual-section {
+            padding-bottom: 50px !important;
+            /* 數值可依喜好調整，如 100px ~ 150px */
+        }
+
+        /* 2. 避免負邊距拉扯，讓按鈕維持往下推開的間距 */
+        .back-btn-container {
+            margin-bottom: 50px !important;
+
+        }
+    </style>
 </head>
 
 <body>
@@ -250,9 +263,9 @@
                     <div class="glass-slider-frame">
                         <div class="slider-track-wrapper">
                             <div class="slider-track" id="visual-track">
-                                <div class="slide-item"><img src="../assets/working.png" alt="成果 01"></div>
-                                <div class="slide-item"><img src="../assets/working.png" alt="成果 02"></div>
-                                <div class="slide-item"><img src="../assets/working.png" alt="成果 03"></div>
+                                <div class="slide-item"><img src="../assets/g5/Group5_4-1.jpg" alt="成果 01"></div>
+                                <div class="slide-item"><img src="../assets/g5/Group5_4-2.jpg" alt="成果 02"></div>
+                               
                             </div>
                         </div>
                         <button class="slider-btn btn-prev" id="visual-prev" type="button">&#10094;</button>
@@ -261,7 +274,9 @@
                 </div>
 
                 <p class="visual-bottom-desc">
-                   我們將 FELT BY 從品牌構想轉化為實際經營的選物品牌，完成品牌識別、商品選品、包裝設計、形象攝影及電商網站建置，建立完整的線上購物體驗。<br><br>在內容經營方面，我們透過 Instagram 發布時尚專欄、品牌故事、人物訪談及影音作品，並結合抽獎活動與 KOL 合作洽談，嘗試不同的社群行銷策略。同時，將品牌理念延伸至實體展覽，透過商品、影像與包裝呈現品牌風格。<br><br>從創意發想到實際銷售，我們累積了品牌經營與跨領域合作的經驗，也透過市場回饋與營運挑戰，不斷調整策略，讓 FELT BY 逐漸成為一個真正與消費者互動的品牌。
+                    我們將 FELT BY 從品牌構想轉化為實際經營的選物品牌，完成品牌識別、商品選品、包裝設計、形象攝影及電商網站建置，建立完整的線上購物體驗。
+在內容經營方面，我們透過 Instagram 發布時尚專欄、品牌故事、人物訪談及影音作品，並結合抽獎活動與 KOL 合作洽談，嘗試不同的社群行銷策略。同時，將品牌理念延伸至實體展覽，透過商品、影像與包裝呈現品牌風格。
+從創意發想到實際銷售，我們累積了品牌經營與跨領域合作的經驗，也透過市場回饋與營運挑戰，不斷調整策略，讓 FELT BY 逐漸成為一個真正與消費者互動的品牌。
 
                 </p>
             </div>
@@ -269,51 +284,7 @@
 
         </section>
 
-        <!-- ================= 4. How It Works ================= -->
-        <section class="fullscreen-section content-screen" id="how-section">
-            <div class="deco-orbit-sphere visual-sphere">
-                <img src="../assets/spinning-ball.png" alt="裝飾球">
-            </div>
-            <div class="section-inner-content">
-                <div class="section-heading-gold right-aligned">
-                    <h2>How It Works</h2>
-                    <div class="diamond-divider">
-                        <img src="../assets/starline.png" alt="線條">
-                        <img src="../assets/starline.png" alt="線條">
-                    </div>
-                </div>
-
-                <div class="how-grid">
-                    <!-- 第 1 組：左星星線 ＋ 左文字 ＋ 右圖片 -->
-                    <div class="how-row">
-                        <div class="how-text-wrapper">
-                            <div class="vertical-star-divider">
-                                <img src="../assets/starline-white.png" alt="垂直線條">
-                            </div>
-                            <div class="how-text-block">
-                                <p>To be continued...</p>
-                            </div>
-                        </div>
-                        <div class="how-img-frame">
-                            <img src="../assets/working.png" alt="說明圖片1">
-                        </div>
-                    </div>
-
-                    <!-- 第 2 組：左圖片 ＋ 右星星線 ＋ 右文字 -->
-                    <div class="how-row">
-                        <div class="how-img-frame">
-                            <img src="../assets/working.png" alt="說明圖片2">
-                        </div>
-                        <div class="how-text-wrapper">
-                            <div class="vertical-star-divider">
-                                <img src="../assets/starline-white.png" alt="垂直線條">
-                            </div>
-                            <div class="how-text-block">
-                                <p>To be continued...</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+        
 
                 <!-- 底部回專題按鈕 -->
                 <div class="back-btn-container">
@@ -342,65 +313,92 @@
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <script src="../script.js"></script>
     <!-- JavaScript 輪播邏輯 -->
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            function createCarousel(trackId, prevBtnId, nextBtnId, autoInterval = 4000) {
-                const track = document.getElementById(trackId);
-                const prevBtn = document.getElementById(prevBtnId);
-                const nextBtn = document.getElementById(nextBtnId);
+     <script>
+            document.addEventListener('DOMContentLoaded', () => {
+                /**
+                 * 建立純手動輪播控制器
+                 * @param {string} trackId - 輪播軌道 ID
+                 * @param {string} prevBtnId - 上一張按鈕 ID
+                 * @param {string} nextBtnId - 下一張按鈕 ID
+                 */
+                function createCarousel(trackId, prevBtnId, nextBtnId) {
+                    const track = document.getElementById(trackId);
+                    const prevBtn = document.getElementById(prevBtnId);
+                    const nextBtn = document.getElementById(nextBtnId);
 
-                if (!track || !prevBtn || !nextBtn) return;
+                    if (!track || !prevBtn || !nextBtn) return;
 
-                const frameContainer = track.closest('.glass-slider-frame') || track.parentElement;
-                const slides = track.querySelectorAll('.slide-item');
-                const total = slides.length;
-                let index = 0;
-                let timer = null;
+                    const slides = track.querySelectorAll('.slide-item');
+                    const total = slides.length;
+                    if (total === 0) return;
 
-                function updatePosition() {
-                    track.style.transform = `translateX(-${index * 100}%)`;
+                    let index = 0;
+                    let isTransitioning = false;
+
+
+                    function updatePosition() {
+                        track.style.transform = `translateX(-${index * 100}%)`;
+                    }
+
+                    function showNext() {
+                        if (isTransitioning) return;
+                        isTransitioning = true;
+                        index = (index + 1) % total;
+                        updatePosition();
+                    }
+
+
+                    function showPrev() {
+                        if (isTransitioning) return;
+                        isTransitioning = true;
+                        index = (index - 1 + total) % total;
+                        updatePosition();
+                    }
+
+                    // 動畫過渡結束後解鎖點擊
+                    track.addEventListener('transitionend', () => {
+                        isTransitioning = false;
+                    });
+
+
+                    nextBtn.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        showNext();
+                    });
+
+                    prevBtn.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        showPrev();
+                    });
+
+                    let touchStartX = 0;
+                    let touchEndX = 0;
+
+                    track.addEventListener('touchstart', (e) => {
+                        touchStartX = e.changedTouches[0].screenX;
+                    }, { passive: true });
+
+                    track.addEventListener('touchend', (e) => {
+                        touchEndX = e.changedTouches[0].screenX;
+                        handleSwipe();
+                    }, { passive: true });
+
+                    function handleSwipe() {
+                        const swipeDistance = touchEndX - touchStartX;
+                        const threshold = 40; // 滑動觸發門檻（像素）
+
+                        if (swipeDistance < -threshold) {
+                            showNext(); // 向左滑動 -> 下一張
+                        } else if (swipeDistance > threshold) {
+                            showPrev(); // 向右滑動 -> 上一張
+                        }
+                    }
                 }
 
-                function showNext() {
-                    index = (index + 1) % total;
-                    updatePosition();
-                }
-
-                function showPrev() {
-                    index = (index - 1 + total) % total;
-                    updatePosition();
-                }
-
-                nextBtn.addEventListener('click', (e) => {
-                    e.stopPropagation();
-                    showNext();
-                    resetAuto();
-                });
-
-                prevBtn.addEventListener('click', (e) => {
-                    e.stopPropagation();
-                    showPrev();
-                    resetAuto();
-                });
-
-                function startAuto() {
-                    timer = setInterval(showNext, autoInterval);
-                }
-
-                function resetAuto() {
-                    clearInterval(timer);
-                    startAuto();
-                }
-
-                frameContainer.addEventListener('mouseenter', () => clearInterval(timer));
-                frameContainer.addEventListener('mouseleave', () => startAuto());
-
-                startAuto();
-            }
-
-            createCarousel('visual-track', 'visual-prev', 'visual-next', 4000);
-        });
-    </script>
+                // 初始化視覺成果輪播
+                createCarousel('visual-track', 'visual-prev', 'visual-next');
+            });
+        </script>
 </body>
 
 </html>
